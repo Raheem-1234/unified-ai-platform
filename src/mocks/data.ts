@@ -1,0 +1,506 @@
+// ============================================
+// Mock Data — Realistic demo data
+// ============================================
+// IMPORTANT: This is mock/demo data for frontend development only.
+// These are NOT actual production model IDs or real infrastructure.
+
+import type {
+  User,
+  Model,
+  RuntimeConnection,
+  RuntimeOption,
+  Project,
+  Plan,
+  Subscription,
+  UsageMetrics,
+  UsageRecord,
+  BillingHistory,
+} from '@/types';
+
+// ---- Mock User ----
+
+export const MOCK_USER: User = {
+  id: 'usr_demo_001',
+  email: 'developer@nexoraai.dev',
+  name: 'Alex Chen',
+  isActive: true,
+  createdAt: '2024-12-01T00:00:00Z',
+  updatedAt: '2024-12-15T00:00:00Z',
+};
+
+// ---- Model Catalog ----
+
+export const MOCK_MODELS: Model[] = [
+  // CHAT / TEXT models
+  {
+    id: 'Qwen/Qwen3-4B-Instruct-2507',
+    name: 'Qwen3 4B Instruct',
+    provider: 'huggingface',
+    task: 'text',
+    description: 'A general-purpose instruction model for helpful conversations, analysis, and writing.',
+    shortDescription: 'General-purpose hosted chat model',
+    tags: ['chat', 'instruction', 'creative', 'reasoning'],
+    capabilities: {
+      streaming: true,
+      batchProcessing: true,
+      finetuning: false,
+      quantization: true,
+      contextWindow: 32768,
+      maxOutputTokens: 4096,
+    },
+    requirements: {
+      minVram: 6,
+      minRam: 16,
+      recommendedVram: 8,
+      recommendedRam: 32,
+      diskSpace: 14,
+    },
+    supportedRuntimes: ['local', 'managed'],
+    parameterSize: '7B',
+    status: 'available',
+    version: '1.2.0',
+    license: 'Apache 2.0',
+    updatedAt: '2024-12-10T00:00:00Z',
+    downloads: 142500,
+    rating: 4.7,
+  },
+  {
+    id: 'Qwen/Qwen2.5-Coder-7B-Instruct',
+    name: 'Qwen2.5 Coder 7B',
+    provider: 'huggingface',
+    task: 'text',
+    description: 'An instruction-tuned model for code, technical explanations, and structured problem solving.',
+    shortDescription: 'Technical reasoning and code assistance',
+    tags: ['reasoning', 'code', 'analysis', 'math'],
+    capabilities: {
+      streaming: true,
+      batchProcessing: true,
+      finetuning: true,
+      quantization: true,
+      contextWindow: 65536,
+      maxOutputTokens: 8192,
+    },
+    requirements: {
+      minVram: 20,
+      minRam: 32,
+      recommendedVram: 24,
+      recommendedRam: 64,
+      diskSpace: 26,
+    },
+    supportedRuntimes: ['local', 'managed'],
+    parameterSize: '13B',
+    status: 'available',
+    version: '2.0.1',
+    license: 'Apache 2.0',
+    updatedAt: '2024-12-12T00:00:00Z',
+    downloads: 89200,
+    rating: 4.9,
+  },
+
+  // IMAGE models
+  {
+    id: 'black-forest-labs/FLUX.1-schnell',
+    name: 'FLUX.1 Schnell',
+    provider: 'stability',
+    task: 'image',
+    description: 'A fast diffusion-based image generation model producing high-quality photorealistic and artistic images. Supports diverse aspect ratios and style conditioning with minimal inference steps.',
+    shortDescription: 'Fast photorealistic image generation',
+    tags: ['photorealistic', 'fast', 'artistic', 'diffusion'],
+    capabilities: {
+      streaming: false,
+      batchProcessing: true,
+      finetuning: false,
+      quantization: false,
+      maxResolution: '1024x1024',
+      supportedFormats: ['png', 'jpg', 'webp'],
+    },
+    requirements: {
+      minVram: 8,
+      minRam: 16,
+      recommendedVram: 12,
+      recommendedRam: 32,
+      diskSpace: 8,
+    },
+    supportedRuntimes: ['local', 'managed'],
+    parameterSize: '2.6B',
+    status: 'available',
+    version: '1.0.0',
+    license: 'CreativeML Open RAIL-M',
+    updatedAt: '2024-11-20T00:00:00Z',
+    downloads: 234100,
+    rating: 4.5,
+  },
+  {
+    id: 'stabilityai/stable-diffusion-xl-base-1.0',
+    name: 'Stable Diffusion XL',
+    provider: 'stability',
+    task: 'image',
+    description: 'A premium image generation model excelling at detailed compositions, typography rendering, and complex scene understanding. Requires higher compute but delivers state-of-the-art visual fidelity.',
+    shortDescription: 'Premium image model with scene understanding',
+    tags: ['premium', 'detailed', 'composition', 'typography'],
+    capabilities: {
+      streaming: false,
+      batchProcessing: true,
+      finetuning: true,
+      quantization: false,
+      maxResolution: '2048x2048',
+      supportedFormats: ['png', 'jpg', 'webp'],
+    },
+    requirements: {
+      minVram: 16,
+      minRam: 32,
+      recommendedVram: 24,
+      recommendedRam: 64,
+      diskSpace: 16,
+    },
+    supportedRuntimes: ['managed'],
+    parameterSize: '6.6B',
+    status: 'available',
+    version: '1.1.0',
+    license: 'Research',
+    updatedAt: '2024-12-05T00:00:00Z',
+    downloads: 67800,
+    rating: 4.8,
+  },
+
+  // AUDIO models
+  {
+    id: 'suno/bark',
+    name: 'Bark',
+    provider: 'huggingface',
+    task: 'audio',
+    description: 'A text-to-speech model producing natural, expressive speech across multiple voices and languages. Features controllable speed, pitch, and emotional tone.',
+    shortDescription: 'Natural multi-voice text-to-speech',
+    tags: ['tts', 'multi-voice', 'multilingual', 'expressive'],
+    capabilities: {
+      streaming: true,
+      batchProcessing: true,
+      finetuning: false,
+      quantization: false,
+      supportedFormats: ['mp3', 'wav', 'ogg'],
+    },
+    requirements: {
+      minVram: 4,
+      minRam: 8,
+      recommendedVram: 6,
+      recommendedRam: 16,
+      diskSpace: 4,
+    },
+    supportedRuntimes: ['local', 'managed'],
+    parameterSize: '600M',
+    status: 'available',
+    version: '1.0.0',
+    license: 'MIT',
+    updatedAt: '2024-11-15T00:00:00Z',
+    downloads: 56300,
+    rating: 4.3,
+  },
+  {
+    id: 'facebook/musicgen-small',
+    name: 'MusicGen Small',
+    provider: 'huggingface',
+    task: 'audio',
+    description: 'An advanced audio generation model capable of creating music, sound effects, and ambient soundscapes from text descriptions. Supports long-form generation and style transfer.',
+    shortDescription: 'Music and sound effect generation',
+    tags: ['music', 'sfx', 'ambient', 'generation'],
+    capabilities: {
+      streaming: false,
+      batchProcessing: true,
+      finetuning: false,
+      quantization: false,
+      supportedFormats: ['mp3', 'wav'],
+    },
+    requirements: {
+      minVram: 8,
+      minRam: 16,
+      recommendedVram: 12,
+      recommendedRam: 32,
+      diskSpace: 6,
+    },
+    supportedRuntimes: ['managed'],
+    parameterSize: '1.5B',
+    status: 'available',
+    version: '0.9.0',
+    license: 'Apache 2.0',
+    updatedAt: '2024-12-01T00:00:00Z',
+    downloads: 23100,
+    rating: 4.1,
+  },
+];
+
+// ---- Mock Runtime ----
+
+export const MOCK_RUNTIME_LOCAL: RuntimeConnection = {
+  id: 'rt-local-001',
+  type: 'local',
+  status: 'disconnected',
+  hardware: {
+    cpu: 'AMD Ryzen 9 7900X',
+    cpuCores: 12,
+    ram: 32,
+    gpu: 'NVIDIA RTX 4070',
+    vram: 12,
+    diskFree: 256,
+    os: 'Windows 11',
+  },
+};
+
+export const MOCK_RUNTIME_OPTIONS: RuntimeOption[] = [
+  {
+    id: 'rt-local-default',
+    type: 'local',
+    name: 'Local Runtime',
+    description: 'Run models on your own hardware',
+    hardware: {
+      cpu: 'Your CPU',
+      cpuCores: 0,
+      ram: 0,
+      gpu: 'Your GPU',
+      vram: 0,
+      diskFree: 0,
+      os: 'Local',
+    },
+    available: true,
+  },
+  {
+    id: 'rt-managed-standard',
+    type: 'managed',
+    name: 'Standard Compute',
+    description: 'NVIDIA T4 GPU — suitable for small to medium models',
+    managedTier: 'standard',
+    hardware: {
+      cpu: 'Intel Xeon',
+      cpuCores: 4,
+      ram: 16,
+      gpu: 'NVIDIA T4',
+      vram: 16,
+      diskFree: 100,
+      os: 'Linux',
+    },
+    pricePerHour: 0.50,
+    available: true,
+  },
+  {
+    id: 'rt-managed-performance',
+    type: 'managed',
+    name: 'Performance Compute',
+    description: 'NVIDIA A10G GPU — ideal for most workloads',
+    managedTier: 'performance',
+    hardware: {
+      cpu: 'Intel Xeon',
+      cpuCores: 8,
+      ram: 32,
+      gpu: 'NVIDIA A10G',
+      vram: 24,
+      diskFree: 200,
+      os: 'Linux',
+    },
+    pricePerHour: 1.20,
+    available: true,
+  },
+  {
+    id: 'rt-managed-high',
+    type: 'managed',
+    name: 'High Performance Compute',
+    description: 'NVIDIA A100 GPU — for demanding models and large batches',
+    managedTier: 'high_performance',
+    hardware: {
+      cpu: 'AMD EPYC',
+      cpuCores: 16,
+      ram: 64,
+      gpu: 'NVIDIA A100',
+      vram: 80,
+      diskFree: 500,
+      os: 'Linux',
+    },
+    pricePerHour: 3.80,
+    available: true,
+  },
+];
+
+// ---- Mock Projects ----
+
+export const MOCK_PROJECTS: Project[] = [
+  {
+    id: 'proj-001',
+    name: 'Customer Support Assistant',
+    type: 'chat',
+    description: 'AI chatbot for handling customer inquiries',
+    modelId: 'mock-model-alpha',
+    runtimeId: 'rt-managed-standard',
+    settings: { temperature: 0.7, maxTokens: 2048 },
+    createdAt: '2024-12-01T10:00:00Z',
+    updatedAt: '2024-12-14T15:30:00Z',
+    lastOpenedAt: '2024-12-14T15:30:00Z',
+  },
+  {
+    id: 'proj-002',
+    name: 'Product Image Generator',
+    type: 'image',
+    description: 'Generate product photography and marketing visuals',
+    modelId: 'mock-model-gamma',
+    runtimeId: 'rt-managed-performance',
+    settings: { steps: 30, guidanceScale: 7.5 },
+    createdAt: '2024-12-05T08:00:00Z',
+    updatedAt: '2024-12-13T11:00:00Z',
+    lastOpenedAt: '2024-12-13T11:00:00Z',
+  },
+  {
+    id: 'proj-003',
+    name: 'Podcast Intro Generator',
+    type: 'audio',
+    description: 'Generate professional podcast intros and outros',
+    modelId: 'mock-model-epsilon',
+    runtimeId: 'rt-local-default',
+    settings: { voice: 'nova', speed: 1.0 },
+    createdAt: '2024-12-10T14:00:00Z',
+    updatedAt: '2024-12-12T09:00:00Z',
+    lastOpenedAt: '2024-12-12T09:00:00Z',
+  },
+];
+
+// ---- Mock Plans ----
+
+export const MOCK_PLANS: Plan[] = [
+  {
+    id: 'plan-free',
+    tier: 'free',
+    name: 'Free',
+    description: 'Get started with AI generation',
+    priceMonthly: 0,
+    priceAnnual: 0,
+    highlighted: false,
+    features: [
+      { name: 'Text generation', included: true, limit: '100/month' },
+      { name: 'Image generation', included: true, limit: '25/month' },
+      { name: 'Audio generation', included: true, limit: '10/month' },
+      { name: 'Local runtime', included: true },
+      { name: 'Managed compute', included: false },
+      { name: 'Priority support', included: false },
+      { name: 'Custom models', included: false },
+    ],
+    limits: {
+      inferencePerMonth: 100,
+      imageGenerations: 25,
+      audioGenerations: 10,
+      maxModelSize: '7B',
+      managedComputeHours: 0,
+      projects: 3,
+      workflowRuns: 10,
+      storageGb: 1,
+    },
+  },
+  {
+    id: 'plan-pro',
+    tier: 'pro',
+    name: 'Pro',
+    description: 'For individual creators and developers',
+    priceMonthly: 29,
+    priceAnnual: 290,
+    highlighted: true,
+    features: [
+      { name: 'Text generation', included: true, limit: '2,000/month' },
+      { name: 'Image generation', included: true, limit: '500/month' },
+      { name: 'Audio generation', included: true, limit: '200/month' },
+      { name: 'Local runtime', included: true },
+      { name: 'Managed compute', included: true, limit: '20 hrs/month' },
+      { name: 'Priority support', included: true },
+      { name: 'Custom models', included: false },
+    ],
+    limits: {
+      inferencePerMonth: 2000,
+      imageGenerations: 500,
+      audioGenerations: 200,
+      maxModelSize: '13B',
+      managedComputeHours: 20,
+      projects: 20,
+      workflowRuns: 100,
+      storageGb: 10,
+    },
+  },
+  {
+    id: 'plan-performance',
+    tier: 'performance',
+    name: 'Performance',
+    description: 'For teams and production workloads',
+    priceMonthly: 99,
+    priceAnnual: 990,
+    highlighted: false,
+    features: [
+      { name: 'Text generation', included: true, limit: 'Unlimited' },
+      { name: 'Image generation', included: true, limit: '5,000/month' },
+      { name: 'Audio generation', included: true, limit: '2,000/month' },
+      { name: 'Local runtime', included: true },
+      { name: 'Managed compute', included: true, limit: '100 hrs/month' },
+      { name: 'Priority support', included: true },
+      { name: 'Custom models', included: true },
+    ],
+    limits: {
+      inferencePerMonth: -1,
+      imageGenerations: 5000,
+      audioGenerations: 2000,
+      maxModelSize: '70B',
+      managedComputeHours: 100,
+      projects: -1,
+      workflowRuns: -1,
+      storageGb: 100,
+    },
+  },
+];
+
+// ---- Mock Subscription ----
+
+export const MOCK_SUBSCRIPTION: Subscription = {
+  id: 'sub-001',
+  planId: 'plan-free',
+  plan: MOCK_PLANS[0],
+  status: 'active',
+  currentPeriodStart: '2024-12-01T00:00:00Z',
+  currentPeriodEnd: '2025-01-01T00:00:00Z',
+  cancelAtPeriodEnd: false,
+};
+
+// ---- Mock Usage ----
+
+export const MOCK_USAGE: UsageMetrics = {
+  period: '2024-12',
+  inferenceCount: 47,
+  inferenceLimit: 100,
+  imageGenerations: 12,
+  imageLimit: 25,
+  audioGenerations: 3,
+  audioLimit: 10,
+  computeHoursUsed: 0,
+  computeHoursLimit: 0,
+  storageUsedGb: 0.3,
+  storageLimitGb: 1,
+};
+
+export const MOCK_USAGE_HISTORY: UsageRecord[] = Array.from({ length: 30 }, (_, i) => ({
+  date: new Date(2024, 11, i + 1).toISOString(),
+  inferences: Math.floor(Math.random() * 8) + 1,
+  images: Math.floor(Math.random() * 3),
+  audio: Math.floor(Math.random() * 2),
+  computeHours: parseFloat((Math.random() * 0.5).toFixed(2)),
+}));
+
+// ---- Mock Billing History ----
+
+export const MOCK_BILLING_HISTORY: BillingHistory[] = [
+  {
+    id: 'inv-001',
+    date: '2024-12-01T00:00:00Z',
+    description: 'Free plan — December 2024',
+    amount: 0,
+    currency: 'USD',
+    status: 'paid',
+  },
+  {
+    id: 'inv-002',
+    date: '2024-11-01T00:00:00Z',
+    description: 'Free plan — November 2024',
+    amount: 0,
+    currency: 'USD',
+    status: 'paid',
+  },
+];

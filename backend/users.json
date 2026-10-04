@@ -1,0 +1,193 @@
+[
+  {
+    "name": "Raheem pathan",
+    "email": "raheemp100@gmail.com",
+    "salt": "uJTagiFrrS/kFvTLDlWTIQ==",
+    "password_hash": "enY1IJh/GvYJLNSki96yM6wOMy3/e2ARIUQUTnWUNFxSDgJHxdyo6oGTSJgP7LmoyTyUdtDDO9FgRUOFkWWuBQ==",
+    "token": "h0yy1DYropGKWXemOd7-BBXzeKjrwIkyK7ZsQVuwkvs",
+    "role": null
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "r.s.pathan2545@gmail.com",
+    "salt": "MRYIC8Kemi0cCp3ev3xBrw==",
+    "password_hash": "NBmr5HCKSz4OI9Nd15xLPki24W+WGxHZNBfT4tZiPc5inpOvNyn26cyKEq33KY1jGExs0SgdvQJXNaEMgPK22g==",
+    "token": "wBJY6nciB3YqDHdPV6EmIYTOBXFgLAa6TkZJBuiCrWE",
+    "role": "student"
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "rbasjnjkv@gmail.com",
+    "salt": "PUouFGymxIWpJzVpilqO8g==",
+    "password_hash": "ermDPz1QUVdo30Vlc+dutigk1gdR4RlR3A1Vjh3XoSZ7FQMp2elrmH8HQyEuRki8sIhsbAOOn+hsapt8NTwHyQ==",
+    "token": "Cli0OLOEsHG1bjcHCr3_xqXAFy8Zr9QxGnn0IxopOKA",
+    "role": "writer"
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "231312312@gmail.com",
+    "salt": "PCGYVUpdNpOMiTq13Rpx2Q==",
+    "password_hash": "BJLvoWEw1jjmq3O3jJXj2bYMW8yCEGdpH10BvhR140b46xEI4pnmmq2XKa9K/jrnJCsBzAE+pJvwMDppikNRMQ==",
+    "token": "JWC9qlFNArB93eCaQuiy1sJ-pA-T80RlGZC5vemWMZA",
+    "role": "student"
+  },
+  {
+    "name": "Provider Check",
+    "email": "demo-provider-check-20261004@gmail.com",
+    "salt": "pPnrXzJKKPplDwMmnGE+Tw==",
+    "password_hash": "9a3KAERg8RqOEKYMax7etIJd2ZbP3t92esj3p8tBwta9KuvafrNqQ3vERkzQDxUdmCjElKW7W/z2h2MstGKsgQ==",
+    "token": "oPnNFBTGlW2qIxdq_2OIZOCZS3Z6o23RDQbrGyH-lvY",
+    "role": "student"
+  },
+  {
+    "name": "Rahjbvjklbsdkv",
+    "email": "jassdk@gmail.com",
+    "salt": "VBUwVAs5XEmT5blRovSnog==",
+    "password_hash": "vkJt2kUdh8+yMV6YXsGC72cRUlGGBWGLYxWNLqwr1U20QP0p9zxV4UjQL2ksad8cdw8L+PwIf/9pzRZVCowX1g==",
+    "token": "9-Q_2fE59Xb8F6CZGt2U7iZCMA7uwsRFndAHArhNWQc",
+    "role": "student"
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "raheemp@gmail.com",
+    "salt": "j7+pmZ6UiSjtqmenNAYgNg==",
+    "password_hash": "3j9zJttITtZKy53bs+ZG3HGSX5quLokSJ+EsZzo7b+HV9V0objCEJI5IG/YDuffoDgFGXXlo4cXOZfkdQdM4NQ==",
+    "token": "ZwOaa3eQZm0wGnkowRC8Uc-BiwYFTqTXZGri_mlcgPk",
+    "role": "researcher"
+  },
+  {
+    "name": "raheem",
+    "email": "dev@gmail.com",
+    "salt": "m1kYlwoLxPDk1XTLGlQ86g==",
+    "password_hash": "zBDEOOddEty0gvFg54l9DUjjJMyNQ7G+Pas5iCBafFyLSdU7X+BHHYwbROzh2LsJnFB7K1A5EmVdZ/GHpsbB5A==",
+    "token": "aavUlRTGxOmtlV7b6hs6oFOK6QhKhC7vsVK_WfIlzYI",
+    "role": "architecture",
+    "occupation": "Architect"
+  },
+  {
+    "name": "raheem",
+    "email": "deev@gmail.com",
+    "salt": "/vHkXHSkuFgkXbV/jLSJLA==",
+    "password_hash": "plL1glXxctR8UIeFPEsbyeKXZ7JGHQEMCYfIzqx4nXI5hl4oji3sxQ7/jAbzS02MCotvJ9N+XtDt+pbwYdd19Q==",
+    "token": "w2lEcENl686Khwq99GolJmOwHsreStKXp6G7iSlji0Q",
+    "role": "writing",
+    "occupation": "Writer"
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "r.s.pathn2545@gmail.com",
+    "salt": "H1Swyn/KOysj/W6/WJlYWA==",
+    "password_hash": "tzH24GnReCFxDriig/VrQn+kkzQRRb29kKdpRax6aXKguuNQD2dtcXbSknrnnfPHhfTHR0MvrFcBmb0FroqvVw==",
+    "token": "Iwz4eWh5fmHDg2SoYTr7XqMsWVEoj05h6HhkwiJYfc4",
+    "role": "architecture",
+    "occupation": "Architect"
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "r.s.pdfathan2545@gmail.com",
+    "salt": "Yk7ZhhroM/kl/J9oG6sFUg==",
+    "password_hash": "XbQocdZDLT0arazoynFpAYW6gVgrJm57TkTuJy9bXioNWOsIKjbdOpaAMqAUECgflcrjrjk6zK71UhUzX0liQw==",
+    "token": "qvNmBxBYnn3bdm4c3oBrdvhGmKPcZAHjqPKT_6Bc9gI",
+    "role": "engineering",
+    "occupation": "Software engineer"
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "r.s.pathaxcvcvn2545@gmail.com",
+    "salt": "vqIUkExAzUzDSEup8wP1hA==",
+    "password_hash": "ho43rnMKOnjxGuLcdZyxdlo7kfEBzomkkxWt158i17ChTiL79Qc54PMESbeQwRrkcYn/ZsjOldWJ7dGisTtSGw==",
+    "token": "wq1qYt-J_axrTwwzuFpim7Gj5MIXCe0l8qmbNdzR3Qc",
+    "role": "doctor",
+    "occupation": "Doctor",
+    "usage": {
+      "input_messages": 2,
+      "output_messages": 0,
+      "input_characters": 28,
+      "output_characters": 0,
+      "daily": {
+        "2026-10-04": {
+          "input_messages": 2,
+          "output_messages": 0
+        }
+      },
+      "models": {}
+    }
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "r.s.pathan2545444@gmail.com",
+    "salt": "Ed6RRSpKHkRTcOuHQc6xBQ==",
+    "password_hash": "lFzSGXJdsYH2PhnXtB+rSsdiKuN7ML1nnAShmPtxqSs3tJ7h/LGudIQiQLWxtYoXGnCQ784m8gQJex2+aJhurw==",
+    "token": "CBYtrNYrf4ZkMWTZYuwj_JOkaYkIAfEQQHjK7f5ZKo0",
+    "role": "doctor",
+    "occupation": "Doctor",
+    "usage": {
+      "input_messages": 1,
+      "output_messages": 0,
+      "input_characters": 19,
+      "output_characters": 0,
+      "daily": {
+        "2026-10-04": {
+          "input_messages": 1,
+          "output_messages": 0
+        }
+      },
+      "models": {}
+    }
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "r.s.pathan25cc45@gmail.com",
+    "salt": "XSsKbdBe/eDfeMvpmT7WdQ==",
+    "password_hash": "3V2JpLW9g7ZkKJ7o47yh69pRlvpRdQQo/LT99MTyzsFQwiT544XC/eUM5yD0XlYh+LABnuFchWECw7IQwT5waw==",
+    "token": "fM6rpK0XFAljQ0hOq0ffZv0a21tmxJVIced9TgFHID8",
+    "role": "doctor",
+    "occupation": "Doctor",
+    "usage": {
+      "input_messages": 7,
+      "output_messages": 0,
+      "input_characters": 40,
+      "output_characters": 0,
+      "daily": {
+        "2026-10-04": {
+          "input_messages": 7,
+          "output_messages": 0
+        }
+      },
+      "models": {}
+    }
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "r.s.ccpathan2545@gmail.com",
+    "salt": "uZycAQqWsIGHUf420JbfTw==",
+    "password_hash": "srPsCAroiMZWcIhex0Ts9OXWv4mIAC7yGL1PMI4Wrjk+P6zeSsMX5uAbBJmLp/MYttE3gEhmB6ivzAXKUXaC4A==",
+    "token": "FAAtlhHb2TqaQZHrXgsaxCI-tzDIDRQyWc5oTK11S9o",
+    "role": "engineering",
+    "occupation": "Software engineer",
+    "usage": {
+      "input_messages": 1,
+      "output_messages": 1,
+      "input_characters": 7,
+      "output_characters": 981,
+      "daily": {
+        "2026-10-04": {
+          "input_messages": 1,
+          "output_messages": 1
+        }
+      },
+      "models": {
+        "google/gemma-3-4b-it": 1
+      }
+    }
+  },
+  {
+    "name": "Raheem Pathan",
+    "email": "uibsvjkbsk@gmail.com",
+    "salt": "9VDa8nZITI+6jl9EQvzVMg==",
+    "password_hash": "4KMkqn6onblfPYDXjajE+cv5YIdNL4pFj3NfHuhi+EmUXPgde3DSToGacqVHu+SQDVfPNNXE4Fg/1U+bk+Lk/g==",
+    "token": "JsuUJGFylk-SPyBInxuGHjPJWNAv3JvIzSk_n3MXoWc",
+    "role": "engineering",
+    "occupation": "Software engineer"
+  }
+]
