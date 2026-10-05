@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 from models_config import MODELS_BY_ROLE, WORKING_MODELS_FILE
 
-load_dotenv(Path(__file__).resolve().parent / ".env")
+load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
 
 POPULAR_CHAT_CANDIDATES = [
     "Qwen/Qwen2.5-7B-Instruct",

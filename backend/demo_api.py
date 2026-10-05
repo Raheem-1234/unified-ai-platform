@@ -19,7 +19,7 @@ from pydantic import BaseModel, EmailStr, Field
 
 from models_config import ROLE_PROMPTS, VALID_ROLES, all_model_ids, models_for_role, resolve_role, select_model_for_message
 
-load_dotenv(Path(__file__).resolve().parent / ".env")
+load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
 logger = logging.getLogger("demo_api")
 USERS_FILE = Path(__file__).resolve().parent / "users.json"
 LOCK = threading.Lock()

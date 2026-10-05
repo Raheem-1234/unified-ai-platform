@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 from models_config import all_model_ids
 
-load_dotenv(Path(__file__).resolve().parent / ".env")
+load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
 
 
 def error_code(error: Exception) -> str:

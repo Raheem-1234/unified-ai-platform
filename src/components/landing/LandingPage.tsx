@@ -7,7 +7,6 @@ import { Hero } from '@/components/landing/Hero';
 import { EcosystemStrip } from '@/components/landing/EcosystemStrip';
 import { MOCK_MODELS } from '@/mocks/data';
 import { MANAGED_TIERS } from '@/lib/constants';
-import { formatCurrency } from '@/lib/utils';
 
 const reveal = {
   initial: { opacity: 0, y: 20 },
@@ -101,10 +100,8 @@ export function LandingPage() {
                   {tier.gpu} · {tier.vram}
                 </p>
                 <div className="mt-auto">
-                  <span className="text-[26px] font-semibold text-[#F4F4F5] tracking-tight">
-                    {formatCurrency(tier.pricePerHour)}
-                  </span>
-                  <span className="text-[13px] text-[#70747C] ml-1.5">/ hour</span>
+                  <p className="text-[15px] font-medium text-[#F4F4F5]">Coming in upcoming updates</p>
+                  <p className="mt-1 text-[12px] text-[#70747C]">Managed compute will be available soon.</p>
                 </div>
               </div>
             ))}
@@ -118,9 +115,9 @@ export function LandingPage() {
       </div>
       <section id="company" className="pt-[100px] pb-[120px]">
         <div className="page-shell text-center">
-          <motion.div {...reveal}>
+          <motion.div {...reveal} className="mx-auto flex max-w-xl flex-col items-center text-center">
             <h2 className="section-heading mb-5">Ready to create?</h2>
-            <p className="section-sub mx-auto mb-10 max-w-md">
+            <p className="section-sub mb-10 max-w-md text-center">
               Choose the intelligence. Choose where it runs. Create.
             </p>
             <Link to="/auth/signup">
