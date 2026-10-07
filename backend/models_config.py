@@ -1,50 +1,50 @@
-"""Occupation-aware catalog using only live-verified Hugging Face chat models."""
+"""Local Ollama model catalog and low-cost routing policy."""
 
 from __future__ import annotations
 
-import json
 import re
-from pathlib import Path
 
-PIP_COMMAND = "pip install transformers torch"
-WORKING_MODELS_FILE = Path(__file__).resolve().parent / "working_models.json"
-QWEN_BALANCED = "Qwen/Qwen3-4B-Instruct-2507"
-QWEN_DEEP = "Qwen/Qwen2.5-Coder-7B-Instruct"
-QWEN_FAST = "Qwen/Qwen2.5-Coder-3B-Instruct"
-GEMMA = "google/gemma-3-4b-it"
-
-
-def local(model_id: str) -> dict[str, str | None]:
-    return {"pip": PIP_COMMAND, "snippet": f"from transformers import pipeline\nchat = pipeline('text-generation', model='{model_id}')\nprint(chat('Hello!')[0]['generated_text'])", "ollama": None}
-
-
-def model(model_id: str, name: str, reason: str, tier: str) -> dict[str, object]:
-    return {"id": model_id, "name": name, "reason": reason, "tier": tier, "local": local(model_id)}
-
+FAST_MODELS = ("qwen3:4b-instruct-2507-q4_K_M", "hermes3:latest", "gemma3:4b")
+MEDIUM_MODELS = ("qwen3:8b", "qwen2.5-coder:7b")
+HEAVY_MODELS = ("qwen2.5-coder:14b", "gpt-oss:20b", "qwen3.5:35b")
+VISION_MODELS = ("gemma3:4b",)
+AUTO_ROUTER_MODELS = ("qwen3:4b-instruct-2507-q4_K_M",)
 
 MODEL_INFO = {
-    QWEN_BALANCED: ("Qwen3 4B Instruct", "Balanced · 4B"),
-    QWEN_DEEP: ("Qwen2.5 Coder 7B", "Deep work · 7B"),
-    QWEN_FAST: ("Qwen2.5 Coder 3B", "Fast replies · 3B"),
-    GEMMA: ("Gemma 3 4B", "General reasoning · 4B"),
+    "qwen3:4b-instruct-2507-q4_K_M": ("Qwen3 4B Instruct", "Fast · 4B"),
+    "hermes3:latest": ("Hermes 3", "Fast · 8B"),
+    "gemma3:4b": ("Gemma 3 4B", "Vision · 4B"),
+    "qwen3:8b": ("Qwen3 8B", "Medium · 8B"),
+    "qwen2.5-coder:7b": ("Qwen2.5 Coder 7B", "Coding · 7B"),
+    "qwen2.5-coder:14b": ("Qwen2.5 Coder 14B", "Deep coding · 14B"),
+    "gpt-oss:20b": ("GPT-OSS 20B", "Reasoning · 20B"),
+    "qwen3.5:35b": ("Qwen3.5 35B", "Heavy · 35B"),
 }
+INTERNAL_MODELS = tuple(MODEL_INFO)
+LOCAL_MODEL_IDS = INTERNAL_MODELS
+
+
+def model(model_id: str, reason: str) -> dict[str, object]:
+    name, tier = MODEL_INFO[model_id]
+    return {"id": model_id, "name": name, "reason": reason, "tier": tier, "local": {"ollama": model_id}}
 
 
 def catalog(order: tuple[str, str, str], reasons: tuple[str, str, str]) -> list[dict[str, object]]:
-    return [model(model_id, MODEL_INFO[model_id][0], reason, MODEL_INFO[model_id][1]) for model_id, reason in zip(order, reasons, strict=True)]
+    return [model(model_id, reason) for model_id, reason in zip(order, reasons, strict=True)]
 
 
 MODELS_BY_ROLE = {
-    "engineering": catalog((QWEN_DEEP, QWEN_BALANCED, QWEN_FAST), ("Primary engineering model for code, debugging, algorithms, and implementation plans.", "System design and clear technical explanations.", "Fast answers for commands, concepts, and short checks.")),
-    "doctor": catalog((GEMMA, QWEN_BALANCED, QWEN_FAST), ("Primary medical model for clear clinical-style explanations.", "Structured medical concepts and patient-education drafts.", "Quick definitions and concise medical refreshers.")),
-    "architecture": catalog((QWEN_BALANCED, GEMMA, QWEN_FAST), ("Primary architecture model for design briefs, space planning, and project communication.", "Creative exploration of materials, layouts, and visual directions.", "Fast ideas for materials, layouts, and presentation notes.")),
-    "writing": catalog((GEMMA, QWEN_FAST, QWEN_BALANCED), ("Primary writing model for drafts, editing, and adapting tone.", "Fast rewrites, titles, and short-form copy.", "Long-form structure, revision, and clear storytelling.")),
-    "history": catalog((QWEN_BALANCED, QWEN_FAST, GEMMA), ("Primary history model for clear overviews, dates, and chronology.", "Quick factual refreshers and concise study summaries.", "Comparative analysis and historical research framing.")),
-    "student": catalog((QWEN_BALANCED, GEMMA, QWEN_FAST), ("Clear explanations and examples for coursework.", "Reasoned study guidance and structured summaries.", "Quick definitions and revision prompts.")),
-    "researcher": catalog((GEMMA, QWEN_DEEP, QWEN_BALANCED), ("Evidence-minded analysis and research framing.", "Structured technical methods and code-related work.", "Clear synthesis of complex source material.")),
-    "designer": catalog((GEMMA, QWEN_BALANCED, QWEN_FAST), ("Creative product directions and practical design critique.", "Detailed briefs and interaction specification support.", "Fast ideation and feedback prompts.")),
-    "writer": catalog((GEMMA, QWEN_BALANCED, QWEN_FAST), ("Drafting and revision for clear, engaging writing.", "Long-form structure and technical content.", "Quick concise rewrites.")),
+    "engineering": catalog(("qwen3.5:35b", "qwen2.5-coder:14b", "qwen3:8b"), ("Advanced reasoning for complex engineering tasks.", "Deep coding, debugging, and implementation plans.", "General technical reasoning and explanations.")),
+    "doctor": catalog(("gemma3:4b", "qwen3:8b", "hermes3:latest"), ("Clear medical-style explanations; always verify clinical advice.", "Structured concepts and patient-education drafts.", "Fast definitions and concise refreshers.")),
+    "architecture": catalog(("qwen3.5:35b", "qwen3:8b", "qwen3:4b-instruct-2507-q4_K_M"), ("Complex design briefs and planning constraints.", "Detailed design communication and analysis.", "Fast ideas and presentation notes.")),
+    "writing": catalog(("qwen3:8b", "hermes3:latest", "qwen3:4b-instruct-2507-q4_K_M"), ("Long-form structure, editing, and tone adaptation.", "Fast drafting and revisions.", "Quick rewrites and outlines.")),
+    "history": catalog(("qwen3:8b", "hermes3:latest", "qwen3:4b-instruct-2507-q4_K_M"), ("Detailed historical context and comparison.", "Clear summaries and factual refreshers.", "Quick study prompts and definitions.")),
+    "student": catalog(("qwen3:4b-instruct-2507-q4_K_M", "gemma3:4b", "hermes3:latest"), ("Clear explanations and examples for coursework.", "Reasoned study guidance and visual input support.", "Fast revision prompts and definitions.")),
+    "researcher": catalog(("gpt-oss:20b", "qwen3.5:35b", "qwen3:8b"), ("Advanced analysis and research framing.", "Very difficult multi-step reasoning.", "Clear synthesis of complex material.")),
+    "designer": catalog(("gemma3:4b", "qwen3:8b", "qwen3:4b-instruct-2507-q4_K_M"), ("Visual and product-oriented critique.", "Detailed briefs and interaction analysis.", "Fast ideation and feedback.")),
+    "writer": catalog(("qwen3:8b", "hermes3:latest", "qwen3:4b-instruct-2507-q4_K_M"), ("Long-form structure and polished writing.", "Fast drafting and revision.", "Quick concise rewrites.")),
 }
+PUBLIC_MANUAL_MODEL_OPTIONS = MODELS_BY_ROLE
 
 ROLE_PROMPTS = {
     "engineering": "You are an engineering assistant. Be practical, accurate, and specific.",
@@ -69,7 +69,12 @@ OCCUPATION_ALIASES = {
     "researcher": ("research", "scientist", "analyst", "professor", "teacher"),
 }
 _GREETING = re.compile(r"^\s*(?:hi|hello|hey|thanks?|thank you|ok(?:ay)?|bye)[!.?\s]*$", re.IGNORECASE)
-_COMPLEX_TERMS = {"algorithm", "analyse", "analyze", "architecture", "bug", "code", "compare", "database", "debug", "derive", "fastapi", "implementation", "implement", "javascript", "machine learning", "python", "react", "security", "sql", "transformer", "typescript"}
+_CASUAL = re.compile(r"^\s*(?:how are you|tell me a joke|what can you do)[!.?\s]*$", re.IGNORECASE)
+_SIMPLE = re.compile(r"^\s*(?:what is|define|explain|who is|when is|where is|how much is)\b.{0,120}$", re.IGNORECASE)
+_CODING_TERMS = {"code", "debug", "bug", "python", "javascript", "typescript", "react", "fastapi", "sql", "function", "algorithm", "database"}
+_ARCHITECTURE_TERMS = {"architecture", "system design", "distributed system", "distributed systems"}
+_ADVANCED_TERMS = {"advanced reasoning", "deep reasoning", "complex reasoning", "prove", "formal proof", "root cause", "multi-step", "multi step", "transformer", "derive", "trade-off", "tradeoff"}
+_ROUTER_TERMS = {"security", "migration", "research", "compare"}
 
 
 def resolve_role(occupation: str) -> str:
@@ -80,32 +85,61 @@ def resolve_role(occupation: str) -> str:
     return "researcher"
 
 
-def working_model_ids() -> list[str]:
-    try:
-        data = json.loads(WORKING_MODELS_FILE.read_text(encoding="utf-8"))
-        return [item for item in data.get("models", []) if isinstance(item, str)]
-    except (OSError, json.JSONDecodeError):
-        return []
-
-
-def models_for_role(role: str) -> list[dict[str, object]]:
-    base = MODELS_BY_ROLE[role]
-    verified = set(working_model_ids())
-    return [entry for entry in base if entry["id"] in verified] or base
-
-
 def all_model_ids() -> set[str]:
-    return {str(entry["id"]) for role in VALID_ROLES for entry in models_for_role(role)}
+    return set(INTERNAL_MODELS)
 
 
-def select_model_for_message(role: str, message: str) -> str:
-    """Choose a live model for Auto mode without generating any reply locally."""
-    ids = [str(entry["id"]) for entry in models_for_role(role)]
-    compact = next((model_id for model_id in ids if "Coder-3B" in model_id), ids[-1])
-    capable = next((model_id for model_id in ids if "Coder-7B" in model_id), ids[0])
+def models_for_role(role: str, installed_models: set[str] | None = None) -> list[dict[str, object]]:
+    catalog_for_role = PUBLIC_MANUAL_MODEL_OPTIONS[role]
+    if installed_models is None:
+        return catalog_for_role
+    return [entry for entry in catalog_for_role if str(entry["id"]) in installed_models]
+
+
+def first_available(candidates: tuple[str, ...] | list[str], installed_models: set[str]) -> str | None:
+    return next((model_id for model_id in candidates if model_id in installed_models), None)
+
+
+def simple_model(installed_models: set[str]) -> str | None:
+    return first_available(("hermes3:latest", "qwen3:4b-instruct-2507-q4_K_M", "gemma3:4b", "qwen3:8b"), installed_models)
+
+
+def heuristic_model(message: str, installed_models: set[str]) -> str | None:
+    """Return a direct low-cost choice, or None when the tiny router is needed."""
     normalized = " ".join(message.lower().split())
-    if _GREETING.fullmatch(normalized):
-        return compact
-    if len(normalized.split()) > 40 or any(term in normalized for term in _COMPLEX_TERMS):
-        return capable
-    return ids[0]
+    words = normalized.split()
+    if _GREETING.fullmatch(normalized) or _CASUAL.fullmatch(normalized):
+        return simple_model(installed_models)
+    if any(term in normalized for term in _CODING_TERMS):
+        if len(words) > 80 or any(term in normalized for term in {"debug", "architecture", "migration", "security"}):
+            return first_available(("qwen2.5-coder:14b", "qwen2.5-coder:7b", "qwen3:4b-instruct-2507-q4_K_M"), installed_models)
+        return first_available(("qwen2.5-coder:7b", "qwen3:4b-instruct-2507-q4_K_M"), installed_models)
+    if any(term in normalized for term in _ARCHITECTURE_TERMS):
+        return first_available(("qwen3.5:35b", "gpt-oss:20b", "qwen3:8b", "qwen3:4b-instruct-2507-q4_K_M"), installed_models)
+    if any(term in normalized for term in _ADVANCED_TERMS):
+        return first_available(("gpt-oss:20b", "qwen3:8b", "qwen3:4b-instruct-2507-q4_K_M"), installed_models)
+    if _SIMPLE.fullmatch(normalized):
+        return first_available(("qwen3:4b-instruct-2507-q4_K_M", "qwen3:8b", "hermes3:latest"), installed_models)
+    if any(term in normalized for term in _ROUTER_TERMS) or len(words) > 120:
+        return None
+    if len(words) <= 8:
+        return simple_model(installed_models)
+    return first_available(("qwen3:4b-instruct-2507-q4_K_M", "hermes3:latest", "qwen3:8b"), installed_models)
+
+
+def fallback_chain(model_id: str, installed_models: set[str]) -> list[str]:
+    if model_id == "qwen2.5-coder:14b":
+        candidates = (model_id, "qwen2.5-coder:7b", "qwen3:4b-instruct-2507-q4_K_M")
+    elif model_id == "qwen2.5-coder:7b":
+        candidates = (model_id, "qwen3:4b-instruct-2507-q4_K_M")
+    elif model_id == "qwen3.5:35b":
+        candidates = (model_id, "gpt-oss:20b", "qwen3:8b", "qwen3:4b-instruct-2507-q4_K_M")
+    elif model_id == "gpt-oss:20b":
+        candidates = (model_id, "qwen3:8b", "qwen3:4b-instruct-2507-q4_K_M")
+    elif model_id == "qwen3:8b":
+        candidates = (model_id, "qwen3:4b-instruct-2507-q4_K_M", "hermes3:latest")
+    elif model_id == "qwen3:4b-instruct-2507-q4_K_M":
+        candidates = (model_id, "qwen3:8b", "hermes3:latest")
+    else:
+        candidates = (model_id, "qwen3:8b", "qwen3:4b-instruct-2507-q4_K_M", "hermes3:latest")
+    return [candidate for candidate in candidates if candidate in installed_models]

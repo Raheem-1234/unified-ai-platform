@@ -1,0 +1,43 @@
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.secret
+*.token
+*token*.json
+*api_key*
+*api-key*
+*apikey*
+secrets.*
+credentials.*
+backend/users.json
+
+# Dependencies and generated builds
+node_modules/
+dist/
+build/
+**/build/
+.gradle/
+
+# Python environments and generated state
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.uv-cache/
+*.db
+*.sqlite
+*.sqlite3
+
+# Local compiler output
+*.tsbuildinfo
+
+# Independent nested repository; keep separate from this backup
+SalonSlot-AndroidStudio/
